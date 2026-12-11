@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const celebrations = [
+  {
+    category: "January",
+    name: "Sinulog",
+    description:
+      "A major Cebu celebration honoring the Santo Niño through devotion, dance, music, and community gatherings.",
+    detail: "Schedules and event locations vary each year.",
+  },
+  {
+    category: "Cultural heritage",
+    name: "Gabii sa Kabilin",
+    description:
+      "A heritage-focused evening that invites visitors to experience museums and cultural sites across Cebu.",
+    detail: "Check participating venues and the current event schedule.",
+  },
+  {
+    category: "Mactan & Cebu",
+    name: "Kadaugan sa Mactan",
+    description:
+      "A commemoration of the historic Battle of Mactan, observed through cultural programs and reenactments.",
+    detail: "Events are held around Mactan; confirm dates before traveling.",
+  },
+];
+---
+
+<BaseLayout title="Festivals & Traditions | Cebu Heritage Guide">
+  <section class="page-banner">
+    <div class="page-container page-banner__inner">
+      <p class="eyebrow eyebrow--light">
+        <span class="eyebrow__rule"></span>
+        Culture in motion
+      </p>
+      <h1>Celebrate the spirit of Cebu.</h1>
+      <p class="page-banner__description">
+        Get to know the faith, stories, and community traditions behind the
+        region's best-known celebrations.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-container section-space">
+    <div class="content-section__intro">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Living traditions</p>
+      <h2>More than a festival. A shared story.</h2>
+      <p>
+        Cebu's celebrations bring history and community together. If you plan
+        to attend, check official event announcements for current schedules,
+        routes, and visitor guidance.
+      </p>
+    </div>
+
+    <div class="content-grid">
+      {celebrations.map((celebration, index) => (
+        <article class="content-card">
+          <span class="content-card__tag">{celebration.category}</span>
+          <span class="content-card__number">0{index + 1}</span>
+          <h2>{celebration.name}</h2>
+          <p>{celebration.description}</p>
+          <span class="content-card__detail">{celebration.detail}</span>
+        </article>
+      ))}
+    </div>
+
+    <aside class="notice-panel">
+      <strong>Planning note:</strong> Festival dates, street closures, and
+      public access can change from year to year. Confirm details with event
+      organizers before making travel plans.
+    </aside>
+  </section>
+</BaseLayout>

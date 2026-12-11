@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const visitTips = [
+  {
+    category: "Before you go",
+    name: "Check site details",
+    description:
+      "Opening hours, admission, and access arrangements can change. Confirm the latest information directly with each place.",
+    detail: "Build a little flexibility into your itinerary.",
+  },
+  {
+    category: "Getting around",
+    name: "Allow time between stops",
+    description:
+      "Traffic and walking conditions vary. Group nearby sites together and leave extra time for moving around the city.",
+    detail: "Use current local transport and route information.",
+  },
+  {
+    category: "Be considerate",
+    name: "Respect local customs",
+    description:
+      "Some heritage sites are active places of worship or community spaces. Follow posted guidance and ask before taking photographs.",
+    detail: "A little preparation helps everyone enjoy the visit.",
+  },
+];
+---
+
+<BaseLayout title="Visitor Guide | Cebu Heritage Guide">
+  <section class="page-banner">
+    <div class="page-container page-banner__inner">
+      <p class="eyebrow eyebrow--light">
+        <span class="eyebrow__rule"></span>
+        A thoughtful visit
+      </p>
+      <h1>Make room for discovery.</h1>
+      <p class="page-banner__description">
+        A few practical reminders can make exploring Cebu more comfortable,
+        respectful, and rewarding.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-container section-space">
+    <div class="content-section__intro">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Visitor essentials</p>
+      <h2>Plan well. Explore at your own pace.</h2>
+      <p>
+        Use these general tips as a starting point, then verify the latest
+        details for the places and events you want to experience.
+      </p>
+    </div>
+
+    <div class="content-grid">
+      {visitTips.map((tip, index) => (
+        <article class="content-card">
+          <span class="content-card__tag">{tip.category}</span>
+          <span class="content-card__number">0{index + 1}</span>
+          <h2>{tip.name}</h2>
+          <p>{tip.description}</p>
+          <span class="content-card__detail">{tip.detail}</span>
+        </article>
+      ))}
+    </div>
+
+    <aside class="notice-panel">
+      <strong>Travel responsibly:</strong> Keep valuables secure, stay hydrated
+      in warm weather, and follow local safety advice throughout your visit.
+    </aside>
+  </section>
+</BaseLayout>

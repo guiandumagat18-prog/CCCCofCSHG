@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Cebu Heritage color palette */
+@theme {
+  --color-heritage-cream: #f5efe3;
+  --color-heritage-brown: #542f23;
+  --color-heritage-gold: #b68a45;
+  --color-heritage-charcoal: #252525;
+  --color-heritage-white: #ffffff;
+
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
+}
+
+/* Light theme */
+:root {
+  color-scheme: light;
+  --page-background: #f5efe3;
+  --page-text: #252525;
+  --header-background: #542f23;
+}
+
+/* Dark theme */
+.dark {
+  color-scheme: dark;
+  --page-background: #191613;
+  --page-text: #f5efe3;
+  --header-background: #29231e;
+}
+
+/* Global styling */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page-background);
+  color: var(--page-text);
+  font-family: var(--font-body);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
