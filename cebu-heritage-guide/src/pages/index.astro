@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Cebu Heritage Guide | Discover Cebu City">
+  <section class="home-hero">
+    <div class="page-container home-hero__grid">
+      <div class="home-hero__copy">
+        <p class="eyebrow eyebrow--light">
+          <span class="eyebrow__rule"></span>
+          Discover the heart of Cebu
+        </p>
+
+        <h1>Stories that shaped <em>Cebu.</em></h1>
+
+        <p class="home-hero__description">
+          Explore the landmarks, traditions, and local stories that make Cebu
+          City a remarkable place to discover.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/landmarks" class="button button--gold">
+            Explore the landmarks <span aria-hidden="true">→</span>
+          </a>
+          <a href="/visit" class="button button--outline">Plan your visit</a>
+        </div>
+
+        <div class="home-hero__note">
+          <span class="home-hero__note-mark" aria-hidden="true">C</span>
+          <span>A local guide to history, culture, and thoughtful travel</span>
+        </div>
+      </div>
+
+      <div class="heritage-art" aria-label="Illustration inspired by Cebu's heritage">
+        <span class="heritage-art__label">The Queen City of the South</span>
+        <svg
+          class="heritage-art__skyline"
+          viewBox="0 0 520 350"
+          preserveAspectRatio="xMidYMax meet"
+          role="img"
+          aria-label="Stylized skyline and historic architecture"
+        >
+          <circle cx="385" cy="85" r="42" fill="#e0bd7d" opacity=".8" />
+          <path
+            d="M0 221 76 172l61 30 88-83 70 53 73-36 72 46 80-24v192H0Z"
+            fill="#796447"
+            opacity=".62"
+          />
+          <path
+            d="M0 263h42v-62h32v35h25v-51h35v38h28v-75h35v-34h18v34h25v75h27v-47h34v44h27v-69h29v-38h17v38h24v70h30v-48h34v36h27v-64h34v118h34v90H0Z"
+            fill="#342923"
+          />
+          <path
+            d="M195 186h42v-43l-21-19-21 19Zm8 0v-24h10v24m10 0v-24h10v24M183 186h66v7h-66Z"
+            fill="#c59b58"
+          />
+          <path
+            d="M0 287c76-18 126 12 194 0s123-18 186 0 93 7 140-3v66H0Z"
+            fill="#201b18"
+          />
+          <path
+            d="M0 318c74-14 129 8 203 0s135-14 201 0 81 5 117-2"
+            fill="none"
+            stroke="#c59b58"
+            stroke-opacity=".55"
+            stroke-width="2"
+          />
+        </svg>
+        <div class="heritage-art__caption">
+          <div>
+            <strong>Rooted in history.</strong>
+            <span>Alive with culture.</span>
+          </div>
+          <span class="heritage-art__index">01 / 04</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-container section-space">
+    <div class="section-intro">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__rule"></span>Begin exploring</p>
+        <h2>See Cebu beyond the first impression.</h2>
+      </div>
+      <p class="section-intro__copy">
+        From centuries-old landmarks to vibrant celebrations, discover the
+        stories and places that connect Cebu's past with its present.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-card__number">01</span>
+        <h3>Historic landmarks</h3>
+        <p>Discover churches, forts, and heritage homes that hold generations of stories.</p>
+        <a class="feature-card__link" href="/landmarks">
+          Explore landmarks <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-card__number">02</span>
+        <h3>Festivals & traditions</h3>
+        <p>Learn about the celebrations, faith, and creative spirit of Cebuano culture.</p>
+        <a class="feature-card__link" href="/festivals">
+          Discover traditions <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-card__number">03</span>
+        <h3>Plan with confidence</h3>
+        <p>Find practical reminders for a respectful and rewarding visit to the city.</p>
+        <a class="feature-card__link" href="/visit">
+          Open visitor guide <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

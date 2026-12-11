@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const landmarks = [
+  {
+    category: "Faith & heritage",
+    name: "Basilica Minore del Santo Niño",
+    description:
+      "A landmark of Cebu's Catholic heritage and home to the revered Santo Niño image.",
+    detail: "A place of worship — observe posted visitor guidance.",
+  },
+  {
+    category: "Historic site",
+    name: "Magellan's Cross",
+    description:
+      "A historic marker associated with the arrival of Christianity in the Philippines.",
+    detail: "Located near the Basilica in the historic city center.",
+  },
+  {
+    category: "Fortification",
+    name: "Fort San Pedro",
+    description:
+      "A compact stone fort that reflects Cebu's strategic role through different periods.",
+    detail: "Check current visitor access and opening hours before going.",
+  },
+  {
+    category: "Ancestral home",
+    name: "Yap-Sandiego Ancestral House",
+    description:
+      "A preserved heritage home offering a glimpse into domestic life in old Cebu.",
+    detail: "Confirm current visiting arrangements in advance.",
+  },
+];
+---
+
+<BaseLayout title="Historic Landmarks | Cebu Heritage Guide">
+  <section class="page-banner">
+    <div class="page-container page-banner__inner">
+      <p class="eyebrow eyebrow--light">
+        <span class="eyebrow__rule"></span>
+        Places with a story
+      </p>
+      <h1>Walk through Cebu's history.</h1>
+      <p class="page-banner__description">
+        Explore the churches, fortifications, and heritage homes that make the
+        city a living record of the past.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-container section-space">
+    <div class="content-section__intro">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Historic Cebu</p>
+      <h2>Landmarks worth taking time to understand.</h2>
+      <p>
+        Each place offers a different perspective on Cebu's history and
+        community. Please respect worshippers, residents, and site rules as you
+        explore.
+      </p>
+    </div>
+
+    <div class="content-grid">
+      {landmarks.map((landmark, index) => (
+        <article class="content-card">
+          <span class="content-card__tag">{landmark.category}</span>
+          <span class="content-card__number">0{index + 1}</span>
+          <h2>{landmark.name}</h2>
+          <p>{landmark.description}</p>
+          <span class="content-card__detail">{landmark.detail}</span>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

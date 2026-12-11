@@ -1,0 +1,96 @@
+---
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/landmarks", label: "Landmarks" },
+  { href: "/festivals", label: "Festivals" },
+  { href: "/visit", label: "Visitor Guide" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/" class="site-brand">
+      CEBU<span class="site-brand__dot">.</span>
+      <span class="site-brand__sub">HERITAGE GUIDE</span>
+    </a>
+
+    <div class="desktop-links">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="nav-link"
+          aria-current={currentPath === link.href ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="site-controls">
+      <button id="themeToggle" class="theme-toggle" type="button">
+        Dark mode
+      </button>
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-controls="mobileNav"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobileNav" class="mobile-nav hidden">
+    <div class="mobile-nav__links">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="nav-link"
+          aria-current={currentPath === link.href ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const themeToggle = document.querySelector<HTMLButtonElement>("#themeToggle");
+  const menuToggle = document.querySelector<HTMLButtonElement>("#menuToggle");
+  const mobileNav = document.querySelector<HTMLDivElement>("#mobileNav");
+
+  const updateThemeLabel = () => {
+    if (!themeToggle) return;
+
+    themeToggle.textContent = document.documentElement.classList.contains("dark")
+      ? "Light mode"
+      : "Dark mode";
+  };
+
+  if (localStorage.getItem("cebu-theme") === "dark") {
+    document.documentElement.classList.add("dark");
+  }
+
+  updateThemeLabel();
+
+  themeToggle?.addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("cebu-theme", isDark ? "dark" : "light");
+    updateThemeLabel();
+  });
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = mobileNav?.classList.toggle("hidden") === false;
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation",
+    );
+  });
+</script>
