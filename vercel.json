@@ -1,0 +1,5 @@
+{
+  "installCommand": "cd cebu-heritage-guide && npm ci",
+  "buildCommand": "cd cebu-heritage-guide && npm run build",
+  "outputDirectory": "cebu-heritage-guide/dist"
+}
